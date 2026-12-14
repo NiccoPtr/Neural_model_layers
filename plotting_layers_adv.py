@@ -126,16 +126,15 @@ if __name__ == "__main__":
         # ('DLS_2', [(DLS_2[:, i], f'Unit_{i+1}') for i in range(2)], (-0.1, 1.2), None),
         ('MC', [(MC[:, i], f'Unit_{i+1}') for i in range(2)], (-0.1, 1.2), action_threshold),
         ('PFCd_PPC', [(PFCd_PPC[:, i], f'Unit_{i+1}') for i in range(2)], (-0.1, 1.2), attention_threshold),
-        ('PL', [(PL[:, i], f'Unit_{i+1}') for i in range(2)], (-0.1, 1.2), None),
-        ("DA", [(DA[:, i], ["SNpco_1", "SNpco_2", "VTA"][i]) for i in range(3)], (-0.1, 1.2), None)
+        ('PL', [(PL[:, i], f'Unit_{i+1}') for i in range(2)], (-0.1, 1.2), None)
         ]
     
-    n_rows = len(plots) + 1
+    n_rows = len(plots) + 2
     fig = plt.figure(figsize=(14, 2.2 * n_rows))
     gs = GridSpec(n_rows,
                   2,
                   width_ratios=[0.3, 8],
-                  height_ratios=[5.0, 1.2, 1.8, 1.8, 1.8, 2.5, 2.5, 1.8, 2.5, 6.0],
+                  height_ratios=[5.0, 1.2, 1.8, 1.8, 1.8, 2.5, 2.5, 1.8, 3.0, 6.0],
                   hspace=0.25
                   )
     
@@ -188,7 +187,36 @@ if __name__ == "__main__":
         ax.spines["right"].set_visible(False)
 
         ax.tick_params(labelbottom=False)
-        
+
+    #DA plotting
+    title_ax = fig.add_subplot(gs[-2, 0])
+    ax = fig.add_subplot(gs[-2, 1], sharex=shared_ax)
+
+    title_ax.text(0.2, 0.5, "DA", ha="center", va="center", fontsize=15)
+    title_ax.axis("off")
+    
+    im = ax.imshow(
+        DA.T,
+        interpolation="none",
+        aspect="auto",
+        vmin=0,
+        vmax=1,
+        cmap='turbo'
+    )
+
+    ax.set_yticks(np.arange(3), [
+        "SNpco_1",
+        "SNpco_2",
+        "VTA"
+    ],
+        fontsize=10
+        )
+                                 
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+
+    fig.colorbar(im, ax=ax, fraction=0.02, pad=0.02)
+
     #State plotting
     title_ax = fig.add_subplot(gs[-1, 0])
     ax = fig.add_subplot(gs[-1, 1], sharex=shared_ax)
@@ -201,7 +229,7 @@ if __name__ == "__main__":
         interpolation="none",
         aspect="auto",
         vmin=0,
-        vmax=2,
+        vmax=1,
         cmap='YlOrRd'
     )
     

@@ -155,7 +155,7 @@ if __name__ == "__main__":
                 inp = np.zeros_like(state)
                 
             elif t >= 50:
-                if np.any(inp[5:7] == 1.0):
+                if np.any(inp[5:8] == 1.0):
                     inp *= 1.0
 
                 else:

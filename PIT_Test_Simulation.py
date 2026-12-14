@@ -125,6 +125,10 @@ if __name__ == "__main__":
             env = np.array(sched["states"][2])
             phase = 3
 
+        elif trial <= (trials*(sched["phases"][3])):
+            env = np.array(sched["states"][3])
+            phase = 4
+
         state = env.copy()
 
         model.reset_activity()

@@ -174,6 +174,7 @@ if __name__ == "__main__":
                 1: "BS",
                 2: "Specific",
                 3: "Incongruent",
+                4: "General"
             },
         },
         inplace=True,
@@ -204,7 +205,7 @@ if __name__ == "__main__":
         inplace=True,
     )
 
-    phase_order = ["BS", "Specific", "Incongruent"]
+    phase_order = ["BS", "Specific", "Incongruent", "General"]
 
     plot_df["Phase"] = pd.Categorical(
         plot_df["Phase"],
@@ -225,7 +226,10 @@ if __name__ == "__main__":
     comparisons = [
         ("BS", "Specific"),
         ("BS", "Incongruent"),
+        ("BS", "General"),
         ("Specific", "Incongruent"),
+        ("Specific", "General"),
+        ("Incongruent", "General"),
     ]
 
     pvals = {}
@@ -259,7 +263,7 @@ if __name__ == "__main__":
     # Plot the selected decision
     # --------------------------------------------------
 
-    fig, ax = plt.subplots(figsize=(7, 5))
+    fig, ax = plt.subplots(figsize=(10, 8))
 
     sns.barplot(
         data=plot_df,
@@ -296,6 +300,7 @@ if __name__ == "__main__":
         "BS": 0,
         "Specific": 1,
         "Incongruent": 2,
+        "General": 3
     }
 
     for i, (phase1, phase2) in enumerate(comparisons):

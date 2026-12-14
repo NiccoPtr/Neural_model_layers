@@ -21,7 +21,7 @@
         "BG_dm": 0.0,
         "BG_v": 0.0,
         "MGV": 0.0,
-        "MC": 0.4,
+        "MC": 0.6,
         "CeA": 0.0,
         "BLA_IC": 0.0,
         "SNpc": 0.0,
@@ -31,7 +31,7 @@
         "P": 0.0,
         "DM": 0.0,
         "PL": 0.0,
-        "PFCd_PPC": 0.4
+        "PFCd_PPC": 0.6
     },
     "tau": {
         "MC": 6,
@@ -49,7 +49,7 @@
         ],
         "CeA": [
             2,
-            8
+            30
         ],
         "SNpc_i": 6,
         "SNpc_o": 2,
@@ -150,7 +150,7 @@
         "G_Sat_CeA": 20.0,
         "Sat_BLA_IC": 20.0,
         "PPN_SNpco": 3.6,
-        "CeA_SNpci": 0.0,
+        "CeA_SNpci": 2.0,
         "BLA_IC_CeA": 0.5,
         "BLA_IC_NAc": 0.0,
         "BLA_IC_LH": 3.0,
@@ -167,12 +167,12 @@
         "PL_NAc_1": 0.7,
         "PL_NAc_2": 0.6,
         "PL_STNv": 1.4,
-        "PL_PFCd_PPC": 0.08,
+        "PL_PFCd_PPC": 0.1,
         "PFCd_PPC_P": 2.3,
         "PFCd_PPC_DMS_1": 0.9,
         "PFCd_PPC_DMS_2": 0.8,
         "PFCd_PPC_STNdm": 1.4,
-        "PFCd_PPC_PL": 0.1,
+        "PFCd_PPC_PL": 0.2,
         "PFCd_PPC_MC": 0.2,
         "MC_MGV": 2.3,
         "MC_DLS_1": 0.9,
@@ -187,9 +187,9 @@
         "Y_DMS_2": 0.2,
         "Y_NAc_1": 0.4,
         "Y_NAc_2": 0.4,
-        "delta_DLS_1": 0.4,
+        "delta_DLS_1": 0.42,
         "delta_DLS_2": 4.8,
-        "delta_DMS_1": 0.4,
+        "delta_DMS_1": 0.42,
         "delta_DMS_2": 4.8,
         "delta_NAc_1": 0.9,
         "delta_NAc_2": 5.0

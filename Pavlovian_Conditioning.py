@@ -110,6 +110,9 @@ if __name__ == "__main__":
         elif trial <= (trials*(sched["phases"][1])):
             env = np.array(sched["states"][1])
 
+        elif trial <= (trials*(sched["phases"][2])):
+            env = np.array(sched["states"][2])
+
         model.reset_activity()
         model.update_output_pre()
         MC_output = np.empty((timesteps, model.MC.N), dtype=np.float32)
@@ -163,7 +166,7 @@ if __name__ == "__main__":
                 
             elif t == 50:
                 inp = env.copy()
-                inp[5:7] = 0.0
+                inp[5:8] = 0.0
 
             elif t == 150:
                 inp = env.copy()

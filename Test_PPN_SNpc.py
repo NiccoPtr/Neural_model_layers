@@ -132,6 +132,7 @@ if __name__ == "__main__":
         raise ValueError('Parameters file not found')
     
     parameters.seed = args.seed
+    # parameters.Matrices_scalars["CeA_SNpci"] = 5.0
 
     rng = np.random.RandomState(parameters.seed)
     PPN_SNpc_model = PPN_SNpc(parameters, rng)
